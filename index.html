@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4: Urbanisation – Đề kiểm tra số 1 (Mã 1204A)</title>
+<style>
+  :root {
+    --desk-bg: #f3ede0;
+    --paper-bg: #ffffff;
+    --ink-black: #231915;
+    --ink-blue: #4e342e;
+    --ink-blue-dark: #3e2723;
+    --ink-blue-soft: rgba(78, 52, 46, 0.11);
+    --ink-red: #b91c1c;
+    --ink-red-soft: rgba(185, 28, 28, 0.10);
+    --ink-green: #15803d;
+    --ink-green-soft: rgba(21, 128, 61, 0.12);
+    --ink-amber: #8d6e63;
+    --border-gray: #d7ccc8;
+    --panel-bg: #fffdf8;
+    --ui-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --paper-font: 'Times New Roman', Times, Georgia, serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 22px 16px 64px;
+    background: var(--desk-bg);
+    color: var(--ink-black);
+    font-family: var(--ui-font);
+    line-height: 1.5;
+  }
+
+  .workspace {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 22px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* A4 PAPER SHEET */
+  .a4-paper {
+    width: 100%;
+    max-width: 210mm;
+    min-height: 297mm;
+    background: var(--paper-bg);
+    padding: 18mm 18mm 22mm 18mm;
+    box-shadow: 0 10px 30px rgba(62, 39, 35, 0.12), 0 1px 4px rgba(62, 39, 35, 0.08);
+    border: 1px solid #e6decb;
+    border-radius: 2px;
+    font-family: var(--paper-font);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink-black);
+    position: relative;
+  }
+
+  /* EXAM HEADER */
+  .exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .header-left { flex: 1; text-align: center; }
+  .header-left .series { font-weight: 700; font-size: 15px; letter-spacing: 0.3px; text-transform: uppercase; }
+  .header-left .unit-name { font-weight: 700; font-size: 15px; margin-top: 2px; }
+  .header-left .sub-note { font-style: italic; font-size: 13.5px; color: #374151; margin-top: 2px; }
+
+  .header-right { flex: 1.3; text-align: center; }
+  .header-right .exam-title { font-weight: 700; font-size: 16px; text-transform: uppercase; }
+  .header-right .exam-meta { font-size: 14.5px; margin-top: 2px; }
+  .header-right .exam-time { font-style: italic; font-size: 14px; margin-top: 2px; }
+  .exam-code-box {
+    display: inline-block;
+    border: 1.8px solid #111827;
+    padding: 2px 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+    margin-top: 6px;
+    letter-spacing: 0.6px;
+  }
+
+  /* STUDENT INFO LINE */
+  .student-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-bottom: 16px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #9ca3af;
+    font-size: 15.5px;
+  }
+  .info-field { display: flex; align-items: baseline; gap: 6px; }
+  .info-field.name-field { flex: 2; min-width: 240px; }
+  .info-field.small-field { flex: 1; min-width: 110px; }
+  .info-field label { font-weight: 700; white-space: nowrap; }
+  .info-field input {
+    flex: 1;
+    border: none;
+    border-bottom: 1px dotted #4b5563;
+    outline: none;
+    font-family: var(--paper-font);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink-blue);
+    background: transparent;
+    padding: 0 4px 1px;
+    min-width: 60px;
+  }
+  .info-field input:focus {
+    border-bottom: 1.5px solid var(--ink-blue);
+    background: rgba(78, 52, 46, 0.05);
+  }
+
+  /* RED TEACHER SCORE STAMP */
+  .score-stamp {
+    display: none;
+    margin: 0 0 18px;
+    border: 2.5px solid var(--ink-red);
+    border-radius: 6px;
+    padding: 12px 16px;
+    background: #fff5f5;
+    color: var(--ink-red);
+    font-family: var(--ui-font);
+  }
+  .score-stamp.visible {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .score-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .score-grade { font-size: 27px; font-weight: 800; line-height: 1; }
+  .score-detail { font-size: 14px; color: #374151; font-weight: 600; }
+  .score-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .stamp-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    color: #1f2937;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .stamp-btn:hover { background: #f4ece0; }
+  .stamp-btn.active {
+    background: var(--ink-blue);
+    color: #fff;
+    border-color: var(--ink-blue);
+  }
+  .stamp-btn.wrong-active {
+    background: var(--ink-red);
+    color: #fff;
+    border-color: var(--ink-red);
+  }
+
+  /* SECTIONS & PASSAGES */
+  .section-block { margin-bottom: 20px; }
+  .section-instruction {
+    font-weight: 700;
+    font-style: italic;
+    margin: 14px 0 10px;
+    font-size: 15.5px;
+    text-align: justify;
+  }
+  .passage-box {
+    border: 1px solid #9ca3af;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    background: #fcfcfd;
+    text-align: justify;
+  }
+  .passage-box.plain { border: none; padding: 2px 0 6px; background: transparent; }
+  .passage-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+  }
+  .passage-box p { margin: 0 0 8px; }
+  .passage-box.indent p { text-indent: 24px; }
+  .passage-box p:last-child { margin-bottom: 0; }
+  .passage-box ul { margin: 4px 0 8px 20px; padding: 0; }
+  .passage-box li { margin-bottom: 5px; }
+  .passage-subhead { font-weight: 700; margin: 6px 0 4px; }
+
+  /* QUESTIONS */
+  .question-item {
+    margin-bottom: 12px;
+    padding: 5px 7px;
+    border-radius: 5px;
+    transition: background 0.15s;
+    page-break-inside: avoid;
+  }
+  .question-item.hidden-by-filter { display: none; }
+  .question-item.flash-highlight { background: #f6efe6; }
+  .q-stem { margin-bottom: 5px; text-align: justify; }
+  .q-num { font-weight: 700; }
+  .q-sentences { margin: 4px 0 6px 14px; }
+  .q-sentences div { margin-bottom: 3px; text-align: justify; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px 12px;
+    margin-left: 8px;
+  }
+  .options-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .options-grid.cols-1 { grid-template-columns: 1fr; }
+
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: text;
+    transition: background 0.12s;
+  }
+  .opt-btn:hover { background: rgba(78, 52, 46, 0.07); }
+  .opt-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 15px;
+    border: 2px solid transparent;
+    transition: all 0.15s ease;
+    margin-top: -1px;
+  }
+  .opt-text { flex: 1; }
+
+  /* BLUE BALLPOINT PEN CIRCLE */
+  .opt-btn.selected .opt-letter {
+    border: 2.2px solid var(--ink-blue);
+    color: var(--ink-blue);
+    background: var(--ink-blue-soft);
+    box-shadow: 0 0 0 1px rgba(78, 52, 46, 0.22);
+    transform: rotate(-4deg);
+  }
+  .opt-btn.selected .opt-text { color: var(--ink-blue); font-weight: 600; }
+
+  /* GRADED STATES */
+  .graded .opt-btn { cursor: default; }
+  .graded .opt-btn:hover { background: transparent; }
+
+  .opt-btn.is-correct .opt-letter {
+    border: 2.2px solid var(--ink-green) !important;
+    color: var(--ink-green) !important;
+    background: var(--ink-green-soft) !important;
+  }
+  .opt-btn.is-correct .opt-text { color: var(--ink-green) !important; font-weight: 700; }
+
+  .opt-btn.is-wrong .opt-letter {
+    border: 2.2px solid var(--ink-red) !important;
+    color: var(--ink-red) !important;
+    background: var(--ink-red-soft) !important;
+    text-decoration: line-through;
+  }
+  .opt-btn.is-wrong .opt-text { color: var(--ink-red) !important; text-decoration: line-through; }
+
+  .q-status-badge {
+    display: none;
+    font-family: var(--ui-font);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .graded .q-status-badge { display: inline-block; }
+  .q-status-badge.ok { background: #dcfce7; color: var(--ink-green); }
+  .q-status-badge.no { background: #fee2e2; color: var(--ink-red); }
+
+  /* CONCISE EXPLANATION + COLLOCATION NOTE */
+  .explain-toggle {
+    display: none;
+    margin: 4px 0 0 10px;
+    background: none;
+    border: none;
+    color: var(--ink-blue);
+    font-family: var(--ui-font);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .graded .explain-toggle { display: inline-block; }
+  .explain-toggle:hover { text-decoration: underline; }
+
+  .explain-box {
+    display: none;
+    margin: 6px 0 4px 10px;
+    padding: 9px 12px;
+    border-left: 3.5px solid var(--ink-blue);
+    background: #faf6ef;
+    font-family: var(--ui-font);
+    font-size: 13.5px;
+    color: #1f2937;
+    border-radius: 0 6px 6px 0;
+  }
+  .explain-box.open { display: block; }
+  .exp-main { margin-bottom: 6px; }
+  .colloc-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #f6efe6;
+    border: 1px solid #d7ccc8;
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-size: 12.8px;
+    color: #4e342e;
+  }
+  .colloc-save-btn {
+    border: 1px solid #bcaaa4;
+    background: #fff;
+    color: var(--ink-blue);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .colloc-save-btn:hover { background: var(--ink-blue); color: #fff; }
+
+  .exam-end {
+    text-align: center;
+    font-weight: 700;
+    margin-top: 22px;
+    padding-top: 10px;
+    border-top: 1px solid #d1d5db;
+    letter-spacing: 1px;
+  }
+
+  /* HIGHLIGHTER MARKS */
+  mark.hl-mark {
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+    transition: outline 0.12s;
+  }
+  mark.hl-yellow { background: #fef08a; }
+  mark.hl-pink { background: #fbcfe8; }
+  mark.hl-green { background: #bbf7d0; }
+
+  body.eraser-mode mark.hl-mark {
+    cursor: pointer !important;
+    outline: 1.5px dashed #ef4444;
+  }
+  body.eraser-mode mark.hl-mark:hover {
+    background: #fecaca !important;
+    text-decoration: line-through;
+  }
+
+  /* FLOATING SELECTION POPOVER */
+  .sel-popover {
+    position: fixed;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    background: #3e2723;
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    font-family: var(--ui-font);
+    font-size: 12px;
+  }
+  .sel-popover.show { display: flex; }
+  .pop-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.75);
+    cursor: pointer;
+    padding: 0;
+  }
+  .pop-dot:hover { transform: scale(1.12); }
+  .pop-btn {
+    background: #5d4037;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pop-btn:hover { background: #3e2723; }
+  .pop-btn.close-pop {
+    background: transparent;
+    color: #9ca3af;
+    padding: 2px 5px;
+  }
+  .pop-btn.close-pop:hover { color: #fff; }
+
+  /* FLOATING SIDE PANEL */
+  .side-panel {
+    width: 330px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 18px;
+    background: var(--panel-bg);
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(62, 39, 35, 0.10);
+    border: 1px solid #dfd3c3;
+    max-height: calc(100vh - 36px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel-tabs {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f7f1e5;
+  }
+  .panel-tab {
+    flex: 1;
+    padding: 11px 8px;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4b5563;
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .panel-tab.active {
+    color: var(--ink-blue);
+    border-bottom-color: var(--ink-blue);
+    background: #fff;
+  }
+  .vocab-badge {
+    background: var(--ink-blue);
+    color: #fff;
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+
+  .tab-pane {
+    display: none;
+    padding: 14px 15px 16px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .tab-pane.active { display: block; }
+
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .timer-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f4ece0;
+    border-radius: 8px;
+    padding: 9px 12px;
+    margin-bottom: 11px;
+  }
+  .timer-display {
+    font-size: 23px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-blue);
+  }
+  .timer-display.warning { color: var(--ink-red); }
+  .timer-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .timer-btn:hover { background: #e5e7eb; }
+
+  .progress-bar-wrap { margin-bottom: 11px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4b5563;
+    margin-bottom: 4px;
+  }
+  .progress-track { height: 7px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; background: var(--ink-blue); transition: width 0.2s; }
+
+  /* HIGHLIGHTER TOOLS */
+  .hl-tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .hl-tools-row2 {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+  .hl-btn {
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 6px;
+    padding: 5px 6px;
+    font-size: 11.8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .hl-btn:hover { background: #f7f1e5; }
+  .hl-btn.active {
+    border-color: var(--ink-blue);
+    background: #f6efe6;
+    box-shadow: 0 0 0 1.5px rgba(78, 52, 46, 0.25);
+  }
+  .hl-btn.eraser-active {
+    border-color: var(--ink-red);
+    background: #fef2f2;
+    color: var(--ink-red);
+    box-shadow: 0 0 0 1.5px rgba(185, 28, 28, 0.22);
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+  .hl-tip {
+    font-size: 11.3px;
+    color: #6b7280;
+    margin: 0 0 11px;
+    line-height: 1.4;
+  }
+
+  /* QUESTION PALETTE GRID */
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+    margin-bottom: 13px;
+  }
+  .q-cell {
+    aspect-ratio: 1;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #374151;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s;
+  }
+  .q-cell:hover { border-color: var(--ink-blue); }
+  .q-cell.answered { background: var(--ink-blue); color: #fff; border-color: var(--ink-blue); }
+  .q-cell.correct { background: var(--ink-green); color: #fff; border-color: var(--ink-green); }
+  .q-cell.wrong { background: var(--ink-red); color: #fff; border-color: var(--ink-red); }
+
+  /* MAIN ACTION BUTTONS */
+  .panel-actions { display: flex; flex-direction: column; gap: 7px; }
+  .btn-primary {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 7px;
+    background: var(--ink-blue);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #3e2723; }
+  .btn-secondary-row { display: flex; gap: 7px; }
+  .btn-secondary {
+    flex: 1;
+    padding: 7.5px 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background: #fff;
+    color: #374151;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-secondary:hover { background: #f4ece0; }
+
+  /* VOCABULARY WORD BANK TAB */
+  .vocab-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+    background: #faf6ef;
+    padding: 9px;
+    border-radius: 7px;
+    border: 1px solid #e2e8f0;
+  }
+  .vocab-form input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font-size: 12.8px;
+    font-family: var(--ui-font);
+    outline: none;
+  }
+  .vocab-form input:focus { border-color: var(--ink-blue); }
+  .vocab-table-wrap {
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  .vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .vocab-table th {
+    background: #efe6d8;
+    color: #1e293b;
+    text-align: left;
+    padding: 6px 7px;
+    border-bottom: 1px solid #cbd5e1;
+    position: sticky;
+    top: 0;
+  }
+  .vocab-table td {
+    padding: 5px 6px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+  .vocab-cell-input {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: var(--ui-font);
+    font-size: 12.5px;
+    padding: 2px 3px;
+    border-radius: 3px;
+    color: #111827;
+  }
+  .vocab-cell-input.en-col { font-weight: 700; color: var(--ink-blue); }
+  .vocab-cell-input:focus {
+    outline: none;
+    border-color: #a1887f;
+    background: #fff;
+  }
+  .vocab-del-btn {
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 2px 4px;
+  }
+  .vocab-del-btn:hover { color: var(--ink-red); }
+  .vocab-empty {
+    text-align: center;
+    color: #6b7280;
+    font-size: 12.2px;
+    padding: 18px 10px;
+  }
+
+  /* TOAST NOTIFICATION */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #3e2723;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 10000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1120px) {
+    .workspace { flex-direction: column-reverse; align-items: center; gap: 16px; }
+    .paper-pane { min-width: 0; width: 100%; padding-right: 0; }
+    .pane-resizer { display: none; }
+    .side-panel { margin-left: 0; max-width: 210mm; }
+    .side-panel { width: 100%; max-width: 210mm; position: static; max-height: none; }
+    .q-grid { grid-template-columns: repeat(10, 1fr); }
+  }
+  @media (max-width: 640px) {
+    body { padding: 10px 6px 40px; }
+    .a4-paper { padding: 18px 14px 28px; font-size: 15px; }
+    .exam-header { flex-direction: column; align-items: center; }
+    .options-grid { grid-template-columns: repeat(2, 1fr); }
+    .options-grid.cols-2 { grid-template-columns: 1fr; }
+    .q-grid { grid-template-columns: repeat(8, 1fr); }
+  }
+
+  /* PRINT A4 CLEAN */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .side-panel, .score-actions, .explain-toggle, .sel-popover, .toast, .colloc-save-btn {
+      display: none !important;
+    }
+    .workspace { display: block; max-width: none; }
+    .a4-paper {
+      box-shadow: none;
+      border: none;
+      max-width: none;
+      width: 100%;
+      padding: 10mm 12mm;
+      min-height: auto;
+    }
+    .opt-btn.selected .opt-letter,
+    mark.hl-yellow, mark.hl-pink, mark.hl-green,
+    .score-stamp, .explain-box, .colloc-note {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body.print-no-hl mark.hl-mark {
+      background: transparent !important;
+      outline: none !important;
+      padding: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="workspace">
+  <!-- A4 PAPER -->
+  <main class="a4-paper" id="examPaper">
+    <header class="exam-header">
+      <div class="header-left" style="display:flex; align-items:center; justify-content:center; padding-top:10px;">
+        <div class="series" style="font-size:15.5px; letter-spacing:0.4px;">BỘ ĐỀ ÔN TẬP THPT LỚP 12</div>
+      </div>
+      <div class="header-right">
+        <div class="exam-title">KIỂM TRA ĐÁNH GIÁ UNIT 4 – ĐỀ SỐ 1</div>
+        <div class="exam-meta">Môn thi: Tiếng Anh, Lớp 12</div>
+        <div class="exam-time">Thời gian làm bài: 50 phút, không tính thời gian phát đề</div>
+        <div class="exam-code-box">MÃ ĐỀ: 1204A</div>
+      </div>
+    </header>
+
+    <div class="student-info">
+      <div class="info-field name-field">
+        <label for="stName">Họ và tên thí sinh:</label>
+        <input id="stName" type="text" placeholder="Nhập họ tên..." autocomplete="off">
+      </div>
+      <div class="info-field small-field">
+        <label for="stClass">Lớp:</label>
+        <input id="stClass" type="text" placeholder="12A..." autocomplete="off">
+      </div>
+      <div class="info-field small-field">
+        <label for="stId">SBD:</label>
+        <input id="stId" type="text" placeholder="..." autocomplete="off">
+      </div>
+    </div>
+
+    <!-- SCORE STAMP & REVIEW MODES -->
+    <div class="score-stamp" id="scoreStamp">
+      <div class="score-top-row">
+        <div class="score-grade" id="scoreGrade">ĐIỂM: 0.0 / 10</div>
+        <div class="score-detail" id="scoreDetail">Đúng 0/40 câu</div>
+      </div>
+      <div class="score-actions">
+        <button class="stamp-btn" id="btnReviewWrong" onclick="setReviewMode('wrong')">Review câu sai (+ Giải thích)</button>
+        <button class="stamp-btn" id="btnReviewAll" onclick="setReviewMode('all')">Review toàn bộ (+ Giải thích)</button>
+        <button class="stamp-btn" id="btnReviewClean" onclick="setReviewMode('clean')">Thu gọn giải thích</button>
+      </div>
+    </div>
+
+    <div id="examContent"></div>
+
+    <div class="exam-end">--- THE END ---</div>
+  </main>
+
+  <!-- FLOATING SIDE CONTROL PANEL -->
+  <aside class="side-panel">
+    <div class="panel-tabs">
+      <button class="panel-tab active" id="tabBtnExam" onclick="switchTab('exam')">📝 Phòng thi</button>
+      <button class="panel-tab" id="tabBtnVocab" onclick="switchTab('vocab')">
+        📚 Từ vựng <span class="vocab-badge" id="vocabCountBadge">0</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: EXAM CONTROLS -->
+    <div class="tab-pane active" id="tabExam">
+      <div class="timer-box">
+        <div class="timer-display" id="timerDisplay">50:00</div>
+        <button class="timer-btn" id="timerToggleBtn" onclick="toggleTimer()">Bắt đầu</button>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-meta">
+          <span>Tiến độ làm bài</span>
+          <span id="progressText">0 / 40</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="panel-title"><span>Bút dạ quang &amp; Xóa từng phần</span></div>
+      <div class="hl-tools">
+        <button class="hl-btn" id="hlYellow" onclick="setTool('yellow')">
+          <span class="swatch" style="background:#fef08a;"></span> Vàng
+        </button>
+        <button class="hl-btn" id="hlPink" onclick="setTool('pink')">
+          <span class="swatch" style="background:#fbcfe8;"></span> Hồng
+        </button>
+        <button class="hl-btn" id="hlGreen" onclick="setTool('green')">
+          <span class="swatch" style="background:#bbf7d0;"></span> Xanh
+        </button>
+      </div>
+      <div class="hl-tools-row2">
+        <button class="hl-btn" id="hlEraser" onclick="setTool('eraser')">🧽 Xóa từng phần</button>
+        <button class="hl-btn" onclick="clearAllHighlights()">Xóa hết</button>
+      </div>
+      <div class="hl-tip" id="hlTip">Bôi đen bất kỳ từ/cụm nào trên đề để highlight hoặc lưu từ vựng. Bật <strong>Xóa từng phần</strong> rồi bấm vào đoạn cần xóa (hoặc bấm đúp vào vùng highlight).</div>
+
+      <div class="panel-title"><span>Phiếu theo dõi câu hỏi (1–40)</span></div>
+      <div class="q-grid" id="qGrid"></div>
+
+      <div class="panel-actions">
+        <button class="btn-primary" id="btnSubmit" onclick="submitExam()">Nộp bài &amp; Chấm điểm</button>
+        <div class="btn-secondary-row">
+          <button class="btn-secondary" onclick="exportExamPDF(false)" title="Xuất PDF bài làm sạch (không kèm nét highlight)">📄 PDF Bài làm</button>
+          <button class="btn-secondary" onclick="exportExamPDF(true)" title="Xuất PDF bài làm giữ nguyên toàn bộ highlight màu">🖍️ PDF Full Highlight</button>
+        </div>
+        <button class="btn-secondary" onclick="resetExam()">Làm lại từ đầu</button>
+      </div>
+    </div>
+
+    <!-- TAB 2: VOCABULARY BANK (EN - VI) -->
+    <div class="tab-pane" id="tabVocab">
+      <div class="panel-title">
+        <span>Khối lưu từ vựng (Anh – Việt)</span>
+      </div>
+      <div class="vocab-form">
+        <input type="text" id="inpVocabEn" placeholder="Tiếng Anh (VD: affordable housing)" autocomplete="off">
+        <input type="text" id="inpVocabVi" placeholder="Nghĩa tiếng Việt (VD: nhà ở giá phải chăng)" autocomplete="off">
+        <button class="btn-primary" style="padding:7px; font-size:12.5px;" onclick="addVocabFromForm()">+ Thêm vào bảng từ vựng</button>
+      </div>
+
+      <div class="vocab-table-wrap">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th style="width:45%;">Tiếng Anh</th>
+              <th style="width:47%;">Tiếng Việt</th>
+              <th style="width:8%;"></th>
+            </tr>
+          </thead>
+          <tbody id="vocabTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn-primary" onclick="exportVocabPDF()">📄 Xuất PDF Bảng Từ Vựng</button>
+        <div class="btn-secondary-row">
+          <button class="btn-secondary" onclick="exportExamPDF(true)">🖍️ PDF Full Highlight</button>
+          <button class="btn-secondary" onclick="clearVocabList()">Xóa bảng từ</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- FLOATING QUICK POPOVER FOR SELECTED TEXT -->
+<div class="sel-popover" id="selPopover">
+  <button class="pop-dot" style="background:#fef08a;" title="Highlight Vàng" onmousedown="event.preventDefault()" onclick="applyPopoverHighlight('yellow')"></button>
+  <button class="pop-dot" style="background:#fbcfe8;" title="Highlight Hồng" onmousedown="event.preventDefault()" onclick="applyPopoverHighlight('pink')"></button>
+  <button class="pop-dot" style="background:#bbf7d0;" title="Highlight Xanh" onmousedown="event.preventDefault()" onclick="applyPopoverHighlight('green')"></button>
+  <button class="pop-btn" onmousedown="event.preventDefault()" onclick="saveSelectedToVocab()">+ Lưu từ</button>
+  <button class="pop-btn close-pop" onmousedown="event.preventDefault()" onclick="hidePopover()">✕</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const EXAM_CODE = "1204A";
+const EXAM_TITLE = "KIỂM TRA ĐÁNH GIÁ UNIT 4 – ĐỀ SỐ 1";
+const EXAM_DATA = {"sections": [{"instruction": "Read the following advertisement and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks.", "passageTitle": "METRO LINK 2026: SMARTER TRAVEL FOR CITY DWELLERS", "passageStyle": "box", "passage": "<ul>\n              <li><strong>Beat the Traffic:</strong> Tired of getting stuck in heavy traffic during <strong>(1)</strong> ________? Metro Link's new electric bus routes connect major suburbs directly to the city centre. This is the first time our city <strong>(2)</strong> ________ a fully automated bus schedule with real-time tracking.</li>\n              <li><strong>Modern Comfort:</strong> Step into our <strong>(3)</strong> ________ equipped with free Wi-Fi, air conditioning, and USB ports. As the city expands, public transport becomes <strong>(4)</strong> ________ essential for reducing carbon emissions.</li>\n              <li><strong>Affordable Fares:</strong> We believe every resident should be able to <strong>(5)</strong> ________ safe and reliable daily travel. Download the Metro Link app today to enjoy a 20% discount on monthly passes and get <strong>(6)</strong> ________ the city effortlessly!</li>\n            </ul>", "questions": [{"num": 1, "stem": "", "options": ["rush hour", "leisure time", "colonial rule", "rural area"], "answer": "A", "cols": 4, "explanation": "Ngữ cảnh kẹt xe nặng → chọn giờ cao điểm.", "collocEn": "during rush hour", "collocVi": "vào giờ cao điểm"}, {"num": 2, "stem": "", "options": ["launches", "launched", "has launched", "was launching"], "answer": "C", "cols": 4, "explanation": "Cấu trúc <em>This is the first time + S + have/has + V3/ed</em> → chia Hiện tại hoàn thành.", "collocEn": "This is the first time + S + have/has V3/ed", "collocVi": "Đây là lần đầu tiên ai làm gì"}, {"num": 3, "stem": "", "options": ["electric modern buses", "modern electric buses", "buses modern electric", "modern buses electric"], "answer": "B", "cols": 2, "explanation": "Trật tự tính từ: đặc điểm/tuổi tác (<em>modern</em>) đứng trước loại hình (<em>electric</em>) + danh từ (<em>buses</em>).", "collocEn": "modern electric buses", "collocVi": "xe buýt điện hiện đại"}, {"num": 4, "stem": "", "options": ["more and more", "less and less", "the more", "most and most"], "answer": "A", "cols": 4, "explanation": "So sánh kép với tính từ dài (<em>essential</em>): dùng <em>more and more + adj</em> (ngày càng thiết yếu).", "collocEn": "more and more + adj", "collocVi": "ngày càng ... hơn"}, {"num": 5, "stem": "", "options": ["seek", "afford", "expand", "decrease"], "answer": "B", "cols": 4, "explanation": "Ngữ cảnh <em>Affordable Fares</em> (giá vé phải chăng) → <em>afford</em> (có đủ tiền chi trả).", "collocEn": "be able to afford (something)", "collocVi": "có đủ khả năng chi trả cho việc gì"}, {"num": 6, "stem": "", "options": ["over", "away", "around", "through"], "answer": "C", "cols": 4, "explanation": "Cụm động từ mang nghĩa đi lại, di chuyển trong thành phố là <em>get around</em>.", "collocEn": "get around the city", "collocVi": "di chuyển quanh thành phố"}]}, {"instruction": "Read the following leaflet and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks.", "passageTitle": "HOUSING CHALLENGES IN RAPIDLY GROWING CITIES", "passageStyle": "box", "passage": "<div class=\"passage-subhead\">What is happening?</div>\n            <ul>\n              <li>Millions of people migrate from rural areas to urban centres every year to <strong>(7)</strong> ________ better job opportunities.</li>\n              <li>While some newcomers find stable work quickly, <strong>(8)</strong> ________ struggle with high rents and fierce competition.</li>\n            </ul>\n            <div class=\"passage-subhead\">What are the consequences?</div>\n            <ul>\n              <li><strong>(9)</strong> ________ the rapid population growth, many cities are now facing a serious <strong>(10)</strong> ________ of affordable housing.</li>\n              <li>The <strong>(11)</strong> ________ of living continues to rise, forcing many low-income families into overcrowded blocks of flats far from the centre.</li>\n              <li>Rising house prices have become a major <strong>(12)</strong> ________ among young city residents who hope to buy their first home.</li>\n            </ul>", "questions": [{"num": 7, "stem": "", "options": ["seek", "decrease", "modernise", "migrate"], "answer": "A", "cols": 4, "explanation": "Động từ đi chuẩn với <em>job opportunities</em> là <em>seek</em> (tìm kiếm).", "collocEn": "seek better job opportunities", "collocVi": "tìm kiếm cơ hội việc làm tốt hơn"}, {"num": 8, "stem": "", "options": ["another", "the other", "others", "other"], "answer": "C", "cols": 4, "explanation": "Cặp đối lập không xác định số lượng: <em>some..., others...</em> (một số người..., những người khác...).", "collocEn": "some..., others...", "collocVi": "một số..., những người khác..."}, {"num": 9, "stem": "", "options": ["Apart from", "Due to", "Unlike", "Instead of"], "answer": "B", "cols": 4, "explanation": "Chỉ nguyên nhân đứng trước cụm danh từ (<em>the rapid population growth</em>) → dùng <em>Due to</em>.", "collocEn": "due to + Noun phrase", "collocVi": "do, bởi vì (điều gì)"}, {"num": 10, "stem": "", "options": ["proportion", "shortage", "density", "facility"], "answer": "B", "cols": 4, "explanation": "Dân số tăng nhanh dẫn tới sự thiếu hụt nhà ở giá rẻ → <em>shortage</em>.", "collocEn": "shortage of affordable housing", "collocVi": "sự thiếu hụt nhà ở giá phải chăng"}, {"num": 11, "stem": "", "options": ["price", "fee", "cost", "charge"], "answer": "C", "cols": 4, "explanation": "Cụm cố định chỉ chi phí sinh hoạt là <em>cost of living</em>.", "collocEn": "cost of living", "collocVi": "chi phí sinh hoạt"}, {"num": 12, "stem": "", "options": ["concern", "leisure", "resident", "migrant"], "answer": "A", "cols": 4, "explanation": "Giá nhà tăng trở thành mối lo ngại lớn → <em>a major concern</em>.", "collocEn": "a major concern (among residents)", "collocVi": "một mối lo ngại lớn (trong cư dân)"}]}, {"instruction": "Mark the letter A, B, C, or D on your answer sheet to indicate the correct arrangement of the sentences to make a meaningful paragraph/conversation in each of the following questions.", "questions": [{"num": 13, "stem": "", "cols": 4, "answer": "A", "sentences": ["a. Minh: Yes, my family can barely sleep after 9 p.m. Could you please look into it?", "b. Minh: Excuse me, I'm afraid I have a complaint to make about the noise from the new high-rise building next door.", "c. Lan: Good morning, Resident Support Office. How can I help you?", "d. Lan: I'm so sorry about that. We'll remind the construction team to stop noisy work after 8 p.m.", "e. Lan: I understand how frustrating that must be, especially late in the evening."], "options": ["c-b-e-a-d", "b-c-e-a-d", "c-b-a-e-d", "c-e-b-a-d"], "explanation": "Mạch hội thoại phàn nàn: Chào hỏi (c) → Nêu phàn nàn (b) → Đồng cảm (e) → Nhờ xử lý (a) → Xin lỗi & cam kết (d).", "collocEn": "I'm afraid I have a complaint to make", "collocVi": "Tôi e rằng mình có điều muốn phàn nàn"}, {"num": 14, "stem": "", "cols": 4, "answer": "A", "sentences": ["a. As a result, traditional wet markets and low-rise houses have gradually been replaced by skyscrapers and convenience stores.", "b. Over the past thirty years, Ho Chi Minh City has experienced one of the fastest urbanisation rates in Southeast Asia.", "c. However, this rapid transformation has also brought serious challenges, including traffic congestion and air pollution.", "d. Millions of migrants from neighbouring provinces have moved to the city in search of higher incomes and better education.", "e. To ensure sustainable growth, city planners must balance modern infrastructure development with environmental protection."], "options": ["b-d-a-c-e", "b-a-d-c-e", "d-b-a-c-e", "b-d-c-a-e"], "explanation": "Mở bài tốc độ đô thị hóa (b) → Người di cư đổ về (d) → Hệ quả cảnh quan đổi thay (a) → Mặt trái (c) → Giải pháp (e).", "collocEn": "urbanisation rate", "collocVi": "tốc độ / tỉ lệ đô thị hóa"}, {"num": 15, "stem": "", "cols": 4, "answer": "C", "sentences": ["a. First, governments should invest heavily in public transport networks so that fewer residents rely on private motorbikes and cars.", "b. Rapid urbanisation brings economic growth, yet it also puts enormous pressure on city roads and air quality.", "c. Second, expanding green spaces such as public parks can help absorb carbon emissions and cool down crowded districts.", "d. Finally, encouraging businesses to open offices in satellite towns can reduce population density in the city centre.", "e. In short, combining smarter transport, greener design, and better urban planning is the key to liveable cities."], "options": ["b-c-a-d-e", "a-b-c-d-e", "b-a-c-d-e", "b-a-d-c-e"], "explanation": "Dựa vào từ nối trình tự rõ ràng: Đặt vấn đề (b) → <em>First</em> (a) → <em>Second</em> (c) → <em>Finally</em> (d) → <em>In short</em> (e).", "collocEn": "reduce population density", "collocVi": "giảm mật độ dân số"}, {"num": 16, "stem": "", "cols": 4, "answer": "B", "sentences": ["a. For example, many colonial-era buildings in the Old Quarter date back over a hundred years and attract thousands of tourists.", "b. Preserving historic architecture while modernising a city is a delicate task for urban planners.", "c. Without careful regulations, developers may tear down these landmarks to build luxury shopping centres.", "d. Therefore, cities need strict heritage laws that protect historic sites while still allowing necessary upgrades to transport and housing.", "e. Losing such buildings would erase valuable cultural memories that give a city its unique identity."], "options": ["b-c-a-e-d", "b-a-c-e-d", "a-b-c-e-d", "b-a-e-c-d"], "explanation": "Luận điểm bảo tồn kiến trúc (b) → Ví dụ công trình thời thuộc địa (a) → Nguy cơ bị phá bỏ (c) → Hậu quả mất bản sắc (e) → Giải pháp (d).", "collocEn": "date back over a hundred years", "collocVi": "có niên đại hơn một trăm năm"}, {"num": 17, "stem": "", "cols": 4, "answer": "A", "sentences": ["a. Hoa: Really? This is the first time I've been back in five years, and I can hardly recognise the main street!", "b. Nam: Yes, the town has modernised its bus services and built two huge shopping centres since you left.", "c. Hoa: Wow, look at all these high-rise buildings! There used to be only low-rise houses and rice fields here.", "d. Nam: I know! The bigger the town gets, the busier the traffic becomes during rush hour.", "e. Hoa: True, though I still miss the quiet streets that bring back so many childhood memories."], "options": ["c-b-a-d-e", "a-b-c-d-e", "c-a-b-d-e", "c-b-d-a-e"], "explanation": "Hoa ngạc nhiên trước nhà cao tầng (c) → Nam kể đổi mới (b) → Hoa nói 5 năm mới về (a) → Nam nhận xét giao thông (d) → Hoa nhớ tuổi thơ (e).", "collocEn": "bring back childhood memories", "collocVi": "gợi lại những ký ức tuổi thơ"}]}, {"instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the option that best fits each of the numbered blanks.", "passageStyle": "plain", "passage": "<p>Over the last two decades, the coastal town of Binh An has transformed from a quiet fishing village into a bustling urban area. This is the most dramatic change that local residents <strong>(18)</strong> ________. In the early 2000s, most people travelled on foot or by bicycle along narrow dirt roads. Today, however, wide highways and a modern railway network connect the town to major industrial zones nearby.</p>\n            <p>Because new factories offer higher wages, <strong>(19)</strong> ________ have moved to Binh An to seek employment. <strong>(20)</strong> ________, the higher the demand for housing and clean water facilities becomes. Although the local government <strong>(21)</strong> ________ several new blocks of flats since 2022, affordable housing remains limited. Still, many young workers say it is the best opportunity they <strong>(22)</strong> ________ to build a stable future for their families.</p>", "questions": [{"num": 18, "stem": "", "cols": 2, "answer": "B", "options": ["ever witnessed", "have ever witnessed", "had ever witnessed", "are ever witnessing"], "explanation": "Sau so sánh nhất ở hiện tại (<em>This is the most dramatic change</em>) dùng thì Hiện tại hoàn thành.", "collocEn": "the most + adj + N + S + have ever V3/ed", "collocVi": "... nhất mà ai từng chứng kiến"}, {"num": 19, "stem": "", "cols": 2, "answer": "A", "options": ["more and more migrants", "less and less migrants", "the more migrants", "most and most migrants"], "explanation": "Ngày càng nhiều người di cư đến tìm việc → <em>more and more + N số nhiều</em>.", "collocEn": "seek employment", "collocVi": "tìm kiếm việc làm"}, {"num": 20, "stem": "", "cols": 2, "answer": "C", "options": ["The fast the population grows", "The more fast the population grows", "The faster the population grows", "Faster the population grows"], "explanation": "Cấu trúc so sánh kép đồng tiến: <em>The + so sánh hơn + S + V, the + so sánh hơn + S + V</em>.", "collocEn": "The faster..., the higher...", "collocVi": "Càng nhanh..., càng cao..."}, {"num": 21, "stem": "", "cols": 4, "answer": "C", "options": ["built", "builds", "has built", "was building"], "explanation": "Có dấu hiệu <em>since 2022</em> → chia Hiện tại hoàn thành (<em>has built</em>).", "collocEn": "blocks of flats", "collocVi": "các khu chung cư"}, {"num": 22, "stem": "", "cols": 4, "answer": "A", "options": ["have ever had", "ever had", "had ever had", "are ever having"], "explanation": "Sau <em>it is the best opportunity</em> (hiện tại + so sánh nhất) → dùng <em>have ever had</em>.", "collocEn": "clean water facilities", "collocVi": "hệ thống nước sạch"}]}, {"instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "passageStyle": "plain", "passage": "<p>For centuries, most of the world's population lived in rural areas, depending on agriculture for survival. Today, however, more than half of humanity lives in cities, and the United Nations predicts that this proportion will reach nearly 70 per cent by 2050. This rapid shift, known as urbanisation, is driven largely by economic opportunity. Cities concentrate factories, universities, hospitals, and offices, making <strong>them</strong> powerful magnets for young people seeking better jobs and higher living standards.</p>\n            <p>Urban life offers undeniable advantages. City dwellers generally have easier access to modern healthcare, higher education, and diverse leisure activities such as cinemas, museums, and public parks. Public infrastructure—including electricity grids, clean water facilities, and high-speed internet—is also much more developed in urban centres than in <strong>remote</strong> villages. Moreover, when businesses and skilled workers cluster together, innovation tends to accelerate, boosting national economic growth.</p>\n            <p>Yet rapid urbanisation often <strong>comes at a big price</strong>. When populations grow faster than cities can build roads, schools, and drainage systems, everyday life becomes increasingly stressful. Commuters waste hours in traffic jams during rush hour, while vehicle exhaust and industrial smoke worsen air pollution. At the same time, housing shortages push rents and home prices beyond what average workers can afford, forcing many migrants into cramped, poorly serviced neighbourhoods.</p>\n            <p>To address these pressures, urban planners are rethinking how cities should grow. Rather than allowing endless expansion outward, many governments are investing in compact, transit-oriented districts where residents can live, work, and shop within walking distance. <u>Upgrading bus and metro networks, enforcing strict emission rules, and building subsidised apartments can help ensure that cities remain both prosperous and liveable for everyone.</u></p>", "questions": [{"num": 23, "stem": "According to paragraph 1, what is the main factor driving rapid urbanisation?", "cols": 1, "answer": "A", "options": ["Economic opportunities such as better jobs and higher living standards.", "The complete disappearance of agriculture in rural areas.", "A United Nations law requiring people to move to cities by 2050.", "The desire of elderly residents to live closer to rural villages."], "explanation": "Đoạn 1 nêu: <em>driven largely by economic opportunity... seeking better jobs and higher living standards</em>.", "collocEn": "higher living standards", "collocVi": "mức sống cao hơn"}, {"num": 24, "stem": "The word <strong>remote</strong> in paragraph 2 is OPPOSITE in meaning to ________.", "cols": 4, "answer": "B", "options": ["distant", "central", "isolated", "quiet"], "explanation": "<em>remote</em> (xa xôi, hẻo lánh) đối lập với <em>central</em> (ở trung tâm).", "collocEn": "remote villages", "collocVi": "các ngôi làng xa xôi hẻo lánh"}, {"num": 25, "stem": "The phrase <strong>comes at a big price</strong> in paragraph 3 is closest in meaning to ________.", "cols": 2, "answer": "B", "options": ["costs very little money to maintain", "brings serious negative consequences", "increases the price of cinema tickets", "creates high profits for local businesses"], "explanation": "Thành ngữ <em>come at a big price</em> nghĩa là phải trả giá đắt (gây ra hệ quả tiêu cực lớn).", "collocEn": "come at a big price", "collocVi": "phải trả một cái giá đắt (hệ quả xấu)"}, {"num": 26, "stem": "The word <strong>them</strong> in paragraph 1 refers to ________.", "cols": 4, "answer": "C", "options": ["factories", "young people", "cities", "living standards"], "explanation": "<em>Cities concentrate..., making them powerful magnets</em> → <em>them</em> chỉ <em>cities</em>.", "collocEn": "city dwellers", "collocVi": "cư dân thành phố"}, {"num": 27, "stem": "Which of the following best paraphrases the underlined sentence in paragraph 4?", "cols": 1, "answer": "B", "options": ["Cities will only become wealthy if they stop building apartments and focus solely on metro networks.", "Improving public transit, controlling pollution, and providing affordable housing can keep cities thriving and comfortable for all residents.", "Strict emission rules make it impossible for growing cities to remain economically prosperous.", "Only wealthy residents benefit when governments upgrade bus services and build subsidised housing."], "explanation": "Khớp đủ 3 ý: nâng cấp giao thông công cộng + siết khí thải + xây nhà ở trợ giá giúp thành phố phát triển và đáng sống.", "collocEn": "upgrade bus and metro networks", "collocVi": "nâng cấp mạng lưới xe buýt và tàu điện"}, {"num": 28, "stem": "Which of the following is TRUE according to the passage?", "cols": 1, "answer": "B", "options": ["Less than half of the world's population currently lives in urban areas.", "Clustering skilled workers and businesses in cities can speed up innovation.", "Rural villages generally have better public infrastructure than urban centres.", "Traffic jams have been completely solved by transit-oriented districts."], "explanation": "Đoạn 2 khẳng định khi doanh nghiệp và lao động lành nghề tập trung, sự đổi mới tăng tốc (<em>accelerate</em>).", "collocEn": "skilled workers", "collocVi": "lao động có tay nghề"}, {"num": 29, "stem": "Which paragraph highlights the benefits of living in urban areas?", "cols": 4, "answer": "B", "options": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "explanation": "Đoạn 2 mở đầu bằng <em>Urban life offers undeniable advantages</em>.", "collocEn": "diverse leisure activities", "collocVi": "các hoạt động giải trí đa dạng"}, {"num": 30, "stem": "Which paragraph discusses the negative effects of cities growing faster than their infrastructure?", "cols": 4, "answer": "C", "options": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "explanation": "Đoạn 3 nêu kẹt xe, ô nhiễm và thiếu nhà ở khi dân số tăng nhanh hơn hạ tầng.", "collocEn": "drainage systems", "collocVi": "hệ thống thoát nước"}]}, {"instruction": "Read the following passage and mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.", "passageStyle": "plain", "passage": "<p>As megacities across Asia expand, urban heat—the phenomenon in which cities become significantly warmer than surrounding rural areas—has emerged as a major environmental concern. Concrete roads, dark rooftops, and glass skyscrapers absorb sunlight throughout the day and release heat slowly at night. Combined with waste heat from air conditioners and heavy traffic, this effect can make <strong>dense</strong> city centres up to five degrees Celsius hotter than nearby countryside.</p>\n            <p>Rising urban temperatures have serious consequences for public health and energy systems. During summer heatwaves, elderly residents, outdoor workers, and low-income families without air conditioning face a higher risk of heat exhaustion and heart problems. At the same time, <strong>surging</strong> electricity demand for cooling puts heavy strain on power grids, occasionally causing blackouts. In response, several Asian cities have launched \"cool city\" initiatives that combine tree-planting campaigns, reflective roof coatings, and shaded pedestrian walkways.</p>\n            <p>Singapore is widely regarded as a pioneer in <strong>this effort</strong>. Over the past few decades, the city-state has integrated nature directly into its high-rise architecture through vertical gardens, rooftop parks, and tree-lined corridors. Studies show that these green features not only lower street-level temperatures but also improve air quality and mental well-being. Other cities, including Seoul and Hanoi, have also begun restoring urban rivers and expanding public parks to cool crowded districts.</p>\n            <p>Nevertheless, experts caution that green design alone cannot solve urban heat if cities continue to rely heavily on private vehicles and poorly insulated buildings. Effective cooling requires long-term coordination between architects, transport planners, and local communities. <u>Protecting residents from extreme heat is no longer a luxury; it has become a core requirement of sustainable urban development.</u></p>", "questions": [{"num": 31, "stem": "Which of the following is NOT mentioned in paragraph 1 as a cause of urban heat?", "cols": 2, "answer": "D", "options": ["Concrete roads and dark rooftops", "Glass skyscrapers absorbing sunlight", "Waste heat from air conditioners and traffic", "Overuse of clean water facilities"], "explanation": "Đoạn 1 có nhắc A, B, C; hoàn toàn không nhắc <em>Overuse of clean water facilities</em>.", "collocEn": "environmental concern", "collocVi": "mối lo ngại về môi trường"}, {"num": 32, "stem": "The word <strong>surging</strong> in paragraph 2 is closest in meaning to ________.", "cols": 4, "answer": "A", "options": ["rising rapidly", "dropping slightly", "remaining stable", "disappearing slowly"], "explanation": "<em>surging</em> (tăng vọt) = <em>rising rapidly</em>.", "collocEn": "put heavy strain on", "collocVi": "gây áp lực nặng nề lên"}, {"num": 33, "stem": "The word <strong>dense</strong> in paragraph 1 is OPPOSITE in meaning to ________.", "cols": 4, "answer": "B", "options": ["crowded", "sparsely populated", "heavily built", "tightly packed"], "explanation": "<em>dense</em> (đông đúc, dày đặc) trái nghĩa với <em>sparsely populated</em> (thưa dân).", "collocEn": "dense city centres", "collocVi": "các trung tâm thành phố đông đúc"}, {"num": 34, "stem": "The phrase <strong>this effort</strong> in paragraph 3 refers to ________.", "cols": 2, "answer": "B", "options": ["causing summer blackouts", "launching initiatives to cool cities", "building more glass skyscrapers", "increasing electricity demand"], "explanation": "Câu cuối đoạn 2 nói về các sáng kiến làm mát đô thị (<em>\"cool city\" initiatives</em>) → <em>this effort</em> thay cho ý đó.", "collocEn": "cool city initiatives", "collocVi": "các sáng kiến làm mát đô thị"}, {"num": 35, "stem": "Which of the following best paraphrases the underlined sentence in paragraph 4?", "cols": 1, "answer": "A", "options": ["Keeping city dwellers safe from extreme heat is now an essential part of sustainable city planning, not an optional extra.", "Sustainable urban development is too expensive for cities that experience extreme summer heat.", "Only luxury apartment buildings need to protect their residents from rising urban temperatures.", "Extreme heat will disappear naturally once cities stop building tall skyscrapers."], "explanation": "<em>no longer a luxury</em> = không còn là thứ xa xỉ/tùy chọn; <em>core requirement</em> = yêu cầu cốt lõi/thiết yếu.", "collocEn": "sustainable urban development", "collocVi": "phát triển đô thị bền vững"}, {"num": 36, "stem": "Which of the following is TRUE according to the passage?", "cols": 1, "answer": "B", "options": ["Urban centres are usually five degrees Celsius cooler than the surrounding countryside.", "Singapore has combined high-rise buildings with vertical gardens and rooftop parks.", "Green design alone is enough to eliminate urban heat completely.", "Outdoor workers are unaffected by summer heatwaves in megacities."], "explanation": "Đoạn 3 nêu rõ Singapore tích hợp vườn đứng và công viên mái vào kiến trúc cao tầng.", "collocEn": "high-rise architecture", "collocVi": "kiến trúc nhà cao tầng"}, {"num": 37, "stem": "Which paragraph mentions the health risks of extreme urban heat for vulnerable groups?", "cols": 4, "answer": "B", "options": ["Paragraph 1", "Paragraph 2", "Paragraph 3", "Paragraph 4"], "explanation": "Đoạn 2 đề cập nguy cơ sốc nhiệt và bệnh tim ở người già, lao động ngoài trời, hộ thu nhập thấp.", "collocEn": "face a higher risk of", "collocVi": "đối mặt với nguy cơ cao hơn về"}, {"num": 38, "stem": "According to paragraph 2, which of the following is NOT part of the \"cool city\" initiatives?", "cols": 2, "answer": "D", "options": ["Tree-planting campaigns", "Reflective roof coatings", "Shaded pedestrian walkways", "Banning all air conditioners"], "explanation": "Đoạn 2 liệt kê A, B, C; không hề có việc cấm máy điều hòa.", "collocEn": "expand public parks", "collocVi": "mở rộng công viên công cộng"}, {"num": 39, "stem": "Which sentence best summarizes paragraph 3?", "cols": 1, "answer": "A", "options": ["Singapore, Seoul, and Hanoi are adopting green architecture and urban nature to reduce city heat and improve liveability.", "Singapore has stopped building high-rise structures in order to protect its rooftop parks.", "Restoring urban rivers in Hanoi and Seoul has completely eliminated air pollution.", "Vertical gardens are mainly used to attract international tourists rather than cool city streets."], "explanation": "Bao quát đúng cả ví dụ tiên phong của Singapore lẫn Seoul và Hà Nội trong đoạn 3.", "collocEn": "improve air quality", "collocVi": "cải thiện chất lượng không khí"}, {"num": 40, "stem": "What can be inferred from the reading passage?", "cols": 1, "answer": "B", "options": ["Rural areas suffer more from heatwaves than dense megacities.", "Tackling urban heat successfully requires cooperation across multiple sectors, not just planting trees.", "Power grids in Asian cities never experience strain during summer months.", "Architects alone are responsible for solving the problem of urban heat."], "explanation": "Đoạn 4 nhấn mạnh thiết kế xanh đơn lẻ không đủ mà cần phối hợp kiến trúc sư, giao thông và cộng đồng.", "collocEn": "long-term coordination", "collocVi": "sự phối hợp dài hạn"}]}]};
+const UNIT4_DICT = {"rush hour": "giờ cao điểm", "during rush hour": "vào giờ cao điểm", "traffic jams": "tắc đường, kẹt xe", "heavy traffic": "giao thông đông đúc, kẹt xe nặng", "get stuck in heavy traffic": "bị kẹt xe nặng", "public transport": "giao thông công cộng", "carbon emissions": "khí thải carbon", "afford": "có đủ tiền, có khả năng chi trả", "affordable": "có giá cả phải chăng", "affordable housing": "nhà ở giá cả phải chăng", "shortage of affordable housing": "sự thiếu hụt nhà ở giá rẻ", "housing shortage": "thiếu hụt nhà ở", "get around": "đi lại, di chuyển quanh", "seek": "tìm kiếm", "seek better job opportunities": "tìm kiếm cơ hội việc làm tốt hơn", "seek employment": "tìm việc làm", "migrate": "di cư", "migrant": "người di cư", "migrants": "những người di cư", "cost of living": "chi phí sinh hoạt", "blocks of flats": "các khu chung cư", "overcrowded": "quá đông đúc", "concern": "sự lo ngại, mối lo lắng", "major concern": "mối lo ngại lớn", "high-rise": "cao tầng", "low-rise": "thấp tầng", "skyscraper": "tòa nhà chọc trời", "skyscrapers": "những tòa nhà chọc trời", "wet market": "chợ truyền thống", "wet markets": "các khu chợ truyền thống", "convenience store": "cửa hàng tiện lợi", "convenience stores": "các cửa hàng tiện lợi", "urbanisation": "sự đô thị hóa", "urbanisation rate": "tốc độ / tỉ lệ đô thị hóa", "rapid urbanisation": "đô thị hóa nhanh chóng", "population density": "mật độ dân số", "colonial": "thuộc địa", "date back": "có niên đại từ", "modernise": "hiện đại hóa", "infrastructure": "cơ sở hạ tầng", "clean water facilities": "hệ thống nước sạch", "drainage systems": "hệ thống thoát nước", "industrial zone": "khu công nghiệp", "industrial zones": "các khu công nghiệp", "city dweller": "cư dân thành phố", "city dwellers": "cư dân thành phố", "leisure activities": "các hoạt động giải trí", "comes at a big price": "phải trả một cái giá đắt", "come at a big price": "phải trả một cái giá đắt", "remote": "xa xôi, hẻo lánh", "dense": "đông đúc, dày đặc", "surging": "tăng vọt, tăng nhanh", "waste treatment": "xử lý rác thải", "waste management": "quản lý rác thải", "exposed to": "tiếp xúc với, chịu ảnh hưởng của", "be exposed to": "tiếp xúc với", "expand": "mở rộng", "decrease": "giảm xuống", "reliable": "đáng tin cậy", "resident": "người dân, cư dân", "residents": "cư dân", "unemployment": "tình trạng thất nghiệp", "youth unemployment": "thất nghiệp ở thanh niên", "proportion": "tỉ lệ", "upward trend": "xu hướng tăng", "stood at": "đứng ở mức", "gradually": "dần dần, từ từ", "rapidly": "rất nhanh", "steep": "đắt đỏ, cao ngất ngưởng", "fringe": "vùng ven, rìa ngoài", "urban fringe": "vùng ven đô", "skyrocket": "tăng vọt", "sprawling": "trải rộng, lan tràn", "compact": "gọn gàng, tập trung", "childhood memories": "ký ức tuổi thơ", "bring back childhood memories": "gợi lại ký ức tuổi thơ", "house prices": "giá nhà", "crime rates": "tỉ lệ tội phạm", "increasing crime rates": "tỉ lệ tội phạm gia tăng", "skilled workers": "lao động có tay nghề", "face competition": "đối mặt với sự cạnh tranh"};
+
+let answers = {};
+let isGraded = false;
+let activeTool = null; // 'yellow' | 'pink' | 'green' | 'eraser' | null
+let savedRange = null;
+let selectedTextCache = "";
+let hlCounter = 1;
+
+// Vocabulary list persisted per exam
+const VOCAB_KEY = `vocab_bank_${EXAM_CODE}`;
+let vocabList = [];
+try {
+  vocabList = JSON.parse(localStorage.getItem(VOCAB_KEY) || '[]');
+} catch (e) { vocabList = []; }
+
+// Timer state (50 minutes)
+let totalSeconds = 50 * 60;
+let timerInterval = null;
+let timerRunning = false;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function switchTab(tab) {
+  document.getElementById('tabBtnExam').classList.toggle('active', tab === 'exam');
+  document.getElementById('tabBtnVocab').classList.toggle('active', tab === 'vocab');
+  document.getElementById('tabExam').classList.toggle('active', tab === 'exam');
+  document.getElementById('tabVocab').classList.toggle('active', tab === 'vocab');
+}
+
+function renderExam() {
+  const container = document.getElementById('examContent');
+  let html = '';
+
+  EXAM_DATA.sections.forEach(sec => {
+    html += `<section class="section-block">`;
+    html += `<div class="section-instruction">${sec.instruction}</div>`;
+
+    if (sec.passage) {
+      const boxClass = sec.passageStyle === 'plain' ? 'passage-box plain indent' : 'passage-box';
+      html += `<div class="${boxClass}">`;
+      if (sec.passageTitle) html += `<div class="passage-title">${sec.passageTitle}</div>`;
+      html += sec.passage;
+      html += `</div>`;
+    }
+
+    sec.questions.forEach(q => {
+      const colsClass = q.cols === 1 ? 'cols-1' : (q.cols === 2 ? 'cols-2' : '');
+      html += `<div class="question-item" id="q-item-${q.num}">`;
+      html += `<div class="q-stem"><span class="q-num">Question ${q.num}.</span> ${q.stem || ''}<span class="q-status-badge" id="badge-${q.num}"></span></div>`;
+
+      if (q.sentences && q.sentences.length) {
+        html += `<div class="q-sentences">`;
+        q.sentences.forEach(s => { html += `<div>${s}</div>`; });
+        html += `</div>`;
+      }
+
+      html += `<div class="options-grid ${colsClass}">`;
+      ['A', 'B', 'C', 'D'].forEach((letter, idx) => {
+        html += `
+          <div class="opt-btn" id="opt-${q.num}-${letter}" onclick="selectOption(${q.num}, '${letter}')">
+            <span class="opt-letter">${letter}.</span>
+            <span class="opt-text">${q.options[idx]}</span>
+          </div>`;
+      });
+      html += `</div>`;
+
+      const safeEn = (q.collocEn || '').replace(/'/g, "\\'");
+      const safeVi = (q.collocVi || '').replace(/'/g, "\\'");
+      html += `<button class="explain-toggle" id="exptog-${q.num}" onclick="toggleExplain(${q.num})">▸ Xem giải thích &amp; Collocation</button>`;
+      html += `<div class="explain-box" id="exp-${q.num}">
+        <div class="exp-main"><strong>Đáp án ${q.answer}:</strong> ${q.explanation}</div>
+        ${q.collocEn ? `<div class="colloc-note">
+          <span>📌 <strong>Collocation / Ghi chú:</strong> <em>${q.collocEn}</em> — ${q.collocVi}</span>
+          <button class="colloc-save-btn" onclick="saveVocabItem('${safeEn}', '${safeVi}')">+ Lưu từ</button>
+        </div>` : ''}
+      </div>`;
+      html += `</div>`;
+    });
+
+    html += `</section>`;
+  });
+
+  container.innerHTML = html;
+
+  // Render 1-40 grid
+  const grid = document.getElementById('qGrid');
+  let gridHtml = '';
+  for (let i = 1; i <= 40; i++) {
+    gridHtml += `<button class="q-cell" id="cell-${i}" onclick="scrollToQuestion(${i})">${i}</button>`;
+  }
+  grid.innerHTML = gridHtml;
+}
+
+function getAllQuestions() {
+  const list = [];
+  EXAM_DATA.sections.forEach(s => s.questions.forEach(q => list.push(q)));
+  return list;
+}
+
+function selectOption(qNum, letter) {
+  if (isGraded) return;
+  if (activeTool === 'eraser') return;
+  if (window.getSelection().toString().trim().length > 0) return;
+
+  if (!timerRunning && totalSeconds === 50 * 60) startTimer();
+
+  answers[qNum] = letter;
+  ['A', 'B', 'C', 'D'].forEach(l => {
+    document.getElementById(`opt-${qNum}-${l}`).classList.toggle('selected', l === letter);
+  });
+
+  const cell = document.getElementById(`cell-${qNum}`);
+  if (cell) cell.classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const count = Object.keys(answers).length;
+  document.getElementById('progressText').textContent = `${count} / 40`;
+  document.getElementById('progressFill').style.width = `${(count / 40) * 100}%`;
+}
+
+function scrollToQuestion(qNum) {
+  const el = document.getElementById(`q-item-${qNum}`);
+  if (!el) return;
+  if (el.classList.contains('hidden-by-filter')) {
+    setReviewMode('all');
+  }
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  el.classList.add('flash-highlight');
+  setTimeout(() => el.classList.remove('flash-highlight'), 900);
+}
+
+// TIMER
+function updateTimerDisplay() {
+  const m = Math.floor(totalSeconds / 60);
+  const s = totalSeconds % 60;
+  const disp = document.getElementById('timerDisplay');
+  disp.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  disp.classList.toggle('warning', totalSeconds <= 300);
+}
+function startTimer() {
+  if (timerRunning || isGraded) return;
+  timerRunning = true;
+  document.getElementById('timerToggleBtn').textContent = 'Tạm dừng';
+  timerInterval = setInterval(() => {
+    if (totalSeconds > 0) {
+      totalSeconds--;
+      updateTimerDisplay();
+    } else {
+      stopTimer();
+      alert('Hết giờ làm bài! Hệ thống sẽ tự động nộp bài và chấm điểm.');
+      submitExam(true);
+    }
+  }, 1000);
+}
+function stopTimer() {
+  timerRunning = false;
+  clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById('timerToggleBtn').textContent = 'Tiếp tục';
+}
+function toggleTimer() {
+  if (isGraded) return;
+  if (timerRunning) stopTimer();
+  else startTimer();
+}
+
+// GRADING & REVIEW MODES
+function submitExam(force = false) {
+  if (isGraded) return;
+  const answeredCount = Object.keys(answers).length;
+  if (!force && answeredCount < 40) {
+    if (!confirm(`Bạn mới khoanh ${answeredCount}/40 câu. Bạn có chắc muốn nộp bài ngay không?`)) return;
+  }
+
+  stopTimer();
+  isGraded = true;
+  document.getElementById('examPaper').classList.add('graded');
+  document.getElementById('btnSubmit').disabled = true;
+  document.getElementById('btnSubmit').style.opacity = '0.6';
+
+  let correctCount = 0;
+  getAllQuestions().forEach(q => {
+    const userAns = answers[q.num];
+    const isRight = userAns === q.answer;
+    if (isRight) correctCount++;
+
+    const correctOpt = document.getElementById(`opt-${q.num}-${q.answer}`);
+    if (correctOpt) correctOpt.classList.add('is-correct');
+
+    if (userAns && !isRight) {
+      const wrongOpt = document.getElementById(`opt-${q.num}-${userAns}`);
+      if (wrongOpt) wrongOpt.classList.add('is-wrong');
+    }
+
+    const badge = document.getElementById(`badge-${q.num}`);
+    if (badge) {
+      badge.textContent = isRight ? '✓ Đúng' : (userAns ? `✗ Sai (ĐA: ${q.answer})` : `✗ Bỏ trống (ĐA: ${q.answer})`);
+      badge.className = `q-status-badge ${isRight ? 'ok' : 'no'}`;
+    }
+
+    const cell = document.getElementById(`cell-${q.num}`);
+    if (cell) {
+      cell.classList.remove('answered');
+      cell.classList.add(isRight ? 'correct' : 'wrong');
+    }
+  });
+
+  const score10 = ((correctCount / 40) * 10).toFixed(2).replace(/\.00$/, '.0');
+  document.getElementById('scoreGrade').textContent = `ĐIỂM: ${score10} / 10`;
+  document.getElementById('scoreDetail').textContent = `Đúng ${correctCount}/40 câu • Sai/Trống ${40 - correctCount} câu`;
+  document.getElementById('scoreStamp').classList.add('visible');
+
+  // Default to clean view until user picks Review Wrong or Review All
+  setReviewMode('clean');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setReviewMode(mode) {
+  if (!isGraded) return;
+  document.getElementById('btnReviewWrong').classList.toggle('wrong-active', mode === 'wrong');
+  document.getElementById('btnReviewAll').classList.toggle('active', mode === 'all');
+  document.getElementById('btnReviewClean').classList.toggle('active', mode === 'clean');
+
+  let wrongCount = 0;
+  getAllQuestions().forEach(q => {
+    const isRight = answers[q.num] === q.answer;
+    if (!isRight) wrongCount++;
+    const item = document.getElementById(`q-item-${q.num}`);
+    const box = document.getElementById(`exp-${q.num}`);
+    const tog = document.getElementById(`exptog-${q.num}`);
+
+    if (mode === 'wrong') {
+      item.classList.toggle('hidden-by-filter', isRight);
+      const showExp = !isRight;
+      box.classList.toggle('open', showExp);
+      tog.textContent = showExp ? '▾ Ẩn giải thích' : '▸ Xem giải thích & Collocation';
+    } else if (mode === 'all') {
+      item.classList.remove('hidden-by-filter');
+      box.classList.add('open');
+      tog.textContent = '▾ Ẩn giải thích';
+    } else {
+      item.classList.remove('hidden-by-filter');
+      box.classList.remove('open');
+      tog.textContent = '▸ Xem giải thích & Collocation';
+    }
+  });
+
+  if (mode === 'wrong' && wrongCount === 0) {
+    showToast('Xuất sắc! Bạn làm đúng 40/40 câu, không có câu sai nào.');
+  }
+}
+
+function toggleExplain(qNum) {
+  const box = document.getElementById(`exp-${qNum}`);
+  const btn = document.getElementById(`exptog-${qNum}`);
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '▾ Ẩn giải thích' : '▸ Xem giải thích & Collocation';
+}
+
+function resetExam() {
+  if (!confirm('Bạn có muốn xóa toàn bộ đáp án để làm lại từ đầu không? (Bảng từ vựng vẫn được giữ nguyên)')) return;
+  stopTimer();
+  totalSeconds = 50 * 60;
+  updateTimerDisplay();
+  document.getElementById('timerToggleBtn').textContent = 'Bắt đầu';
+
+  answers = {};
+  isGraded = false;
+
+  document.getElementById('examPaper').classList.remove('graded');
+  document.getElementById('scoreStamp').classList.remove('visible');
+  document.getElementById('btnSubmit').disabled = false;
+  document.getElementById('btnSubmit').style.opacity = '1';
+
+  updateProgress();
+  renderExam();
+}
+
+// ================= HIGHLIGHTER (WITH PER-PART ERASER) =================
+function setTool(tool) {
+  activeTool = (activeTool === tool) ? null : tool;
+  document.getElementById('hlYellow').classList.toggle('active', activeTool === 'yellow');
+  document.getElementById('hlPink').classList.toggle('active', activeTool === 'pink');
+  document.getElementById('hlGreen').classList.toggle('active', activeTool === 'green');
+  document.getElementById('hlEraser').classList.toggle('eraser-active', activeTool === 'eraser');
+  document.body.classList.toggle('eraser-mode', activeTool === 'eraser');
+
+  const tip = document.getElementById('hlTip');
+  if (activeTool === 'eraser') {
+    tip.innerHTML = '<strong style="color:#b91c1c;">Đang bật Cục tẩy:</strong> Bấm trực tiếp vào từng vùng đã highlight để xóa riêng phần đó.';
+  } else if (activeTool) {
+    const label = activeTool === 'yellow' ? 'Vàng' : (activeTool === 'pink' ? 'Hồng' : 'Xanh');
+    tip.innerHTML = `<strong>Đang bật bút ${label}:</strong> Bôi đen chữ trên đề để highlight ngay.`;
+  } else {
+    tip.innerHTML = 'Bôi đen bất kỳ từ/cụm nào trên đề để highlight hoặc lưu từ vựng. Bật <strong>Xóa từng phần</strong> rồi bấm vào đoạn cần xóa (hoặc bấm đúp vào vùng highlight).';
+  }
+}
+
+function unwrapHighlightGroup(hlId) {
+  const marks = document.querySelectorAll(`mark[data-hl-id="${hlId}"]`);
+  marks.forEach(m => {
+    const parent = m.parentNode;
+    if (!parent) return;
+    while (m.firstChild) parent.insertBefore(m.firstChild, m);
+    parent.removeChild(m);
+    parent.normalize();
+  });
+}
+
+function highlightRange(range, color) {
+  const paper = document.getElementById('examPaper');
+  if (!paper.contains(range.commonAncestorContainer)) return false;
+
+  const hlId = 'hl-' + (hlCounter++);
+  const textNodes = [];
+
+  if (range.startContainer === range.endContainer && range.startContainer.nodeType === 3) {
+    textNodes.push(range.startContainer);
+  } else {
+    const walker = document.createTreeWalker(
+      range.commonAncestorContainer,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function(node) {
+          if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (range.intersectsNode(node)) return NodeFilter.FILTER_ACCEPT;
+          return NodeFilter.FILTER_REJECT;
+        }
+      }
+    );
+    let n;
+    while ((n = walker.nextNode())) textNodes.push(n);
+  }
+
+  if (!textNodes.length) return false;
+
+  textNodes.forEach(node => {
+    let startOffset = (node === range.startContainer) ? range.startOffset : 0;
+    let endOffset = (node === range.endContainer) ? range.endOffset : node.nodeValue.length;
+    if (startOffset >= endOffset) return;
+
+    let target = node;
+    if (endOffset < target.nodeValue.length) target.splitText(endOffset);
+    if (startOffset > 0) target = target.splitText(startOffset);
+
+    const mark = document.createElement('mark');
+    mark.className = `hl-mark hl-${color}`;
+    mark.dataset.hlId = hlId;
+    mark.title = 'Bấm đúp (hoặc bật Cục tẩy rồi bấm) để xóa phần highlight này';
+    target.parentNode.insertBefore(mark, target);
+    mark.appendChild(target);
+  });
+
+  return true;
+}
+
+// Click to erase in eraser mode; double-click anytime to erase a single highlight
+document.getElementById('examPaper').addEventListener('click', (e) => {
+  const mark = e.target.closest('mark.hl-mark');
+  if (mark && activeTool === 'eraser') {
+    e.stopPropagation();
+    unwrapHighlightGroup(mark.dataset.hlId);
+    showToast('Đã xóa phần highlight đã chọn');
+  }
+});
+
+document.getElementById('examPaper').addEventListener('dblclick', (e) => {
+  const mark = e.target.closest('mark.hl-mark');
+  if (mark) {
+    e.stopPropagation();
+    unwrapHighlightGroup(mark.dataset.hlId);
+    showToast('Đã xóa phần highlight này');
+  }
+});
+
+function clearAllHighlights() {
+  const marks = document.querySelectorAll('#examPaper mark.hl-mark');
+  if (!marks.length) return;
+  if (!confirm('Bạn có chắc muốn xóa TẤT CẢ các vùng highlight trên đề không?')) return;
+  marks.forEach(m => {
+    const parent = m.parentNode;
+    if (!parent) return;
+    while (m.firstChild) parent.insertBefore(m.firstChild, m);
+    parent.removeChild(m);
+    parent.normalize();
+  });
+}
+
+// Selection listener: immediate highlight if pen active, else show floating popover
+document.addEventListener('mouseup', (e) => {
+  const pop = document.getElementById('selPopover');
+  if (pop.contains(e.target)) return;
+
+  const sel = window.getSelection();
+  if (!sel || sel.isCollapsed || !sel.toString().trim()) {
+    hidePopover();
+    return;
+  }
+
+  const paper = document.getElementById('examPaper');
+  const range = sel.getRangeAt(0);
+  if (!paper.contains(range.commonAncestorContainer)) {
+    hidePopover();
+    return;
+  }
+
+  // Avoid popping inside input fields
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
+    hidePopover();
+    return;
+  }
+
+  if (activeTool === 'yellow' || activeTool === 'pink' || activeTool === 'green') {
+    highlightRange(range, activeTool);
+    sel.removeAllRanges();
+    hidePopover();
+    return;
+  }
+
+  if (activeTool === 'eraser') {
+    hidePopover();
+    return;
+  }
+
+  // Show floating popover
+  savedRange = range.cloneRange();
+  selectedTextCache = sel.toString().trim().replace(/\s+/g, ' ');
+  const rect = range.getBoundingClientRect();
+  pop.style.left = Math.max(10, Math.min(window.innerWidth - 230, rect.left + rect.width / 2 - 105)) + 'px';
+  pop.style.top = Math.max(10, rect.top - 42) + 'px';
+  pop.classList.add('show');
+});
+
+function hidePopover() {
+  document.getElementById('selPopover').classList.remove('show');
+}
+
+function applyPopoverHighlight(color) {
+  if (savedRange) {
+    highlightRange(savedRange, color);
+    window.getSelection().removeAllRanges();
+    savedRange = null;
+  }
+  hidePopover();
+}
+
+function lookupMeaning(enText) {
+  const key = enText.toLowerCase().replace(/[.,!?;:"'()]/g, '').trim();
+  if (UNIT4_DICT[key]) return UNIT4_DICT[key];
+  return '';
+}
+
+function saveSelectedToVocab() {
+  if (!selectedTextCache) return;
+  const meaning = lookupMeaning(selectedTextCache);
+  saveVocabItem(selectedTextCache, meaning, true);
+  window.getSelection().removeAllRanges();
+  hidePopover();
+}
+
+// ================= VOCABULARY BANK (EN - VI) =================
+function persistVocab() {
+  try { localStorage.setItem(VOCAB_KEY, JSON.stringify(vocabList)); } catch (e) {}
+  document.getElementById('vocabCountBadge').textContent = vocabList.length;
+}
+
+function renderVocabTable() {
+  const tbody = document.getElementById('vocabTableBody');
+  document.getElementById('vocabCountBadge').textContent = vocabList.length;
+
+  if (!vocabList.length) {
+    tbody.innerHTML = `<tr><td colspan="3" class="vocab-empty">Chưa có từ vựng nào.<br>Bôi đen từ trên đề và bấm <strong>+ Lưu từ</strong>, hoặc bấm lưu ngay ở phần ghi chú Collocation!</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = vocabList.map((item, idx) => `
+    <tr>
+      <td><input class="vocab-cell-input en-col" value="${escapeHtml(item.en)}" onchange="updateVocab(${idx}, 'en', this.value)"></td>
+      <td><input class="vocab-cell-input" placeholder="Nhập nghĩa..." value="${escapeHtml(item.vi)}" onchange="updateVocab(${idx}, 'vi', this.value)"></td>
+      <td style="text-align:center;"><button class="vocab-del-btn" title="Xóa từ này" onclick="deleteVocab(${idx})">✕</button></td>
+    </tr>
+  `).join('');
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function saveVocabItem(en, vi = '', focusTab = false) {
+  const cleanEn = en.trim();
+  if (!cleanEn) return;
+  const exists = vocabList.some(v => v.en.toLowerCase() === cleanEn.toLowerCase());
+  if (exists) {
+    showToast(`"${cleanEn}" đã có trong bảng từ vựng!`);
+    if (focusTab) switchTab('vocab');
+    return;
+  }
+  vocabList.unshift({ en: cleanEn, vi: vi.trim() });
+  persistVocab();
+  renderVocabTable();
+  showToast(`Đã lưu "${cleanEn}" vào bảng từ vựng!`);
+  if (focusTab && !vi.trim()) {
+    switchTab('vocab');
+    setTimeout(() => {
+      const firstVi = document.querySelector('#vocabTableBody tr:first-child td:nth-child(2) input');
+      if (firstVi) firstVi.focus();
+    }, 60);
+  }
+}
+
+function addVocabFromForm() {
+  const enInp = document.getElementById('inpVocabEn');
+  const viInp = document.getElementById('inpVocabVi');
+  const en = enInp.value.trim();
+  let vi = viInp.value.trim();
+  if (!en) { enInp.focus(); return; }
+  if (!vi) vi = lookupMeaning(en);
+  saveVocabItem(en, vi, false);
+  enInp.value = '';
+  viInp.value = '';
+  enInp.focus();
+}
+
+function updateVocab(idx, field, value) {
+  if (!vocabList[idx]) return;
+  vocabList[idx][field] = value;
+  persistVocab();
+}
+
+function deleteVocab(idx) {
+  vocabList.splice(idx, 1);
+  persistVocab();
+  renderVocabTable();
+}
+
+function clearVocabList() {
+  if (!vocabList.length) return;
+  if (!confirm('Xóa toàn bộ bảng từ vựng đã lưu?')) return;
+  vocabList = [];
+  persistVocab();
+  renderVocabTable();
+}
+
+// ================= EXPORT PDF =================
+function exportExamPDF(withHighlight = false) {
+  hidePopover();
+  if (!withHighlight) {
+    document.body.classList.add('print-no-hl');
+  } else {
+    document.body.classList.remove('print-no-hl');
+  }
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove('print-no-hl');
+  }, 500);
+}
+
+function exportVocabPDF() {
+  if (!vocabList.length) {
+    alert('Bảng từ vựng đang trống. Hãy lưu ít nhất 1 từ trước khi xuất PDF!');
+    return;
+  }
+  const stName = document.getElementById('stName').value.trim() || '........................................';
+  const stClass = document.getElementById('stClass').value.trim() || '............';
+
+  const rowsHtml = vocabList.map((v, i) => `
+    <tr>
+      <td style="text-align:center; width:42px;">${i + 1}</td>
+      <td style="font-weight:700; color:#0b3d91; width:44%;">${escapeHtml(v.en)}</td>
+      <td>${escapeHtml(v.vi || '')}</td>
+    </tr>
+  `).join('');
+
+  const w = window.open('', '_blank', 'width=900,height=720');
+  w.document.write(`<!DOCTYPE html>
+  <html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <title>Bảng Từ Vựng – ${EXAM_CODE}</title>
+    <style>
+      @page { size: A4 portrait; margin: 16mm; }
+      body { font-family: 'Times New Roman', Times, serif; color: #111827; margin: 0; font-size: 15px; line-height: 1.5; }
+      .header { text-align: center; border-bottom: 2px solid #111827; padding-bottom: 10px; margin-bottom: 14px; }
+      .header h1 { font-size: 18px; margin: 0 0 4px; text-transform: uppercase; }
+      .header .sub { font-size: 14px; color: #374151; }
+      .meta { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 14.5px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #374151; padding: 7px 10px; text-align: left; }
+      th { background: #f6efe6; color: #4e342e; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      tr:nth-child(even) td { background: #f7f1e5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>BẢNG TỪ VỰNG &amp; COLLOCATION ĐÃ LƯU</h1>
+      <div class="sub">TIẾNG ANH 12 GLOBAL SUCCESS – UNIT 4: URBANISATION (${EXAM_TITLE} – MÃ ${EXAM_CODE})</div>
+    </div>
+    <div class="meta">
+      <div><strong>Học sinh:</strong> ${escapeHtml(stName)}</div>
+      <div><strong>Lớp:</strong> ${escapeHtml(stClass)}</div>
+      <div><strong>Tổng số từ:</strong> ${vocabList.length}</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:center;">STT</th>
+          <th>Tiếng Anh (English)</th>
+          <th>Nghĩa Tiếng Việt (Vietnamese)</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>
+    <script>window.onload = function(){ window.print(); };<\/script>
+  </body>
+  </html>`);
+  w.document.close();
+}
+
+
+
+// Init
+renderExam();
+renderVocabTable();
+updateTimerDisplay();
+</script>
+</body>
+</html>
